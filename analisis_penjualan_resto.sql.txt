@@ -1,0 +1,60 @@
+-- =====================================================================
+-- Project: Restaurant Sales & Menu Performance Analysis
+-- Author : Rifki
+-- Period : 1 - 5 Desember 2026
+-- Tools  : MySQL (phpMyAdmin / XAMPP)
+-- Tables : penjualan_resto, info_menu
+-- =====================================================================
+
+-- 1. Ringkasan Keuangan per Kategori (Eksekutif)
+SELECT
+    p.kategori,
+    COUNT(*) AS total_transaksi,
+    SUM(p.qty) AS total_porsi,
+    SUM(p.harga * p.qty) AS total_omzet,
+    SUM((p.harga - i.modal) * p.qty) AS total_profit
+FROM penjualan_resto p
+INNER JOIN info_menu i ON p.menu = i.menu
+GROUP BY p.kategori
+ORDER BY total_profit DESC;
+
+-- 2. Top 3 Menu Paling Cuan
+SELECT
+    p.menu,
+    p.kategori,
+    SUM(p.qty) AS total_porsi,
+    SUM((p.harga - i.modal) * p.qty) AS total_profit,
+    CASE
+        WHEN SUM((p.harga - i.modal) * p.qty) >= 300000 THEN 'Bintang Utama'
+        ELSE 'Andalan'
+    END AS badge_performa
+FROM penjualan_resto p
+INNER JOIN info_menu i ON p.menu = i.menu
+GROUP BY p.kategori, p.menu
+ORDER BY total_profit DESC
+LIMIT 3;
+
+-- 3. Audit Menu Belum Terjual (Menu "Nganggur")
+SELECT
+    i.menu,
+    i.modal,
+    i.status_menu
+FROM info_menu i
+LEFT JOIN penjualan_resto p ON i.menu = p.menu
+WHERE p.menu IS NULL;
+
+-- 4. Laporan Klasifikasi Lengkap Semua Menu
+SELECT
+    i.menu,
+    i.status_menu,
+    SUM(p.qty) AS total_porsi,
+    SUM((p.harga - i.modal) * p.qty) AS total_profit,
+    CASE
+        WHEN SUM(p.qty) IS NULL THEN 'Promosi / Evaluasi'
+        WHEN SUM((p.harga - i.modal) * p.qty) >= 250000 THEN 'Pertahankan'
+        ELSE 'Tingkatkan Penjualan'
+    END AS rekomendasi
+FROM info_menu i
+LEFT JOIN penjualan_resto p ON i.menu = p.menu
+GROUP BY i.menu, i.status_menu
+ORDER BY total_profit DESC;
