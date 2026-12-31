@@ -1,3 +1,4 @@
+[analisis_penjualan_resto.sql.txt](https://github.com/user-attachments/files/37049047/analisis_penjualan_resto.sql.txt)
 # SQL-Retaurant-Sales-Analysis.
 
 <img width="960" height="504" alt="Screenshot 2026-12-31 172016" src="https://github.com/user-attachments/assets/63333945-bdcc-4f1b-8b9d-17aa7158f3c5" />
@@ -44,4 +45,4 @@ Mini-project analisis data penjualan restoran untuk mengevaluasi omzet, profit b
    - **Promosi / Evaluasi** *Salmon Teriyaki* dan *Takoyaki* melalui diskon perkenalan atau peninjauan ulang posisi menu.
 
 ## Dokumentasi
-Semua file query dapat dilihat pada [`analisis_penjualan_resto.sql`](./analisis_penjualan_resto.sql) beserta screenshot hasil eksekusi query di phpMyAdmin yang tersimpan di repository ini.
+Semua file query dapat dilihat pada [analisis_penjualan_resto.sql.txt](.analisis_penjualan_resto.sql.tstx)beserta screenshot hasil eksekusi query di phpMyAdmin yang tersimpan di repository ini.
